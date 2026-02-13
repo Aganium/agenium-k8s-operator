@@ -1,0 +1,13 @@
+apiVersion: v2
+name: agenium-operator
+description: Kubernetes operator for managing Agenium agent:// protocol agents
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - agenium
+  - agent-protocol
+  - operator
+maintainers:
+  - name: Agenium
+    url: https://agenium.net

@@ -1,0 +1,1 @@
+{{ .Files.Get "../../config/crd/bases/agenium.io_agents.yaml" }}

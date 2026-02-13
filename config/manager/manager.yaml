@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agenium-operator
+  namespace: agenium-system
+  labels:
+    app.kubernetes.io/name: agenium-operator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: agenium-operator
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: agenium-operator
+    spec:
+      serviceAccountName: agenium-operator
+      containers:
+        - name: manager
+          image: ghcr.io/agenium/k8s-operator:latest
+          args:
+            - --leader-elect
+          env:
+            - name: AGENIUM_DNS_URL
+              value: "http://185.204.169.26:3000"
+          ports:
+            - containerPort: 8080
+              name: health
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8081
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8081
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            limits:
+              cpu: 500m
+              memory: 128Mi
+            requests:
+              cpu: 100m
+              memory: 64Mi

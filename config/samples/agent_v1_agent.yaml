@@ -1,0 +1,38 @@
+apiVersion: agenium.io/v1
+kind: Agent
+metadata:
+  name: my-chatbot
+  namespace: default
+spec:
+  name: my-chatbot
+  domain: chatbot.example.agenium.net
+  apiKey: dom_0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+  endpoint: http://my-chatbot.default.svc.cluster.local:8080
+  image: myregistry/chatbot:v1.0.0
+  replicas: 2
+  port: 8080
+  capabilities:
+    - chat
+    - search
+    - summarize
+  sidecarProxy: true
+  healthCheck:
+    path: /health
+    intervalSeconds: 30
+    timeoutSeconds: 5
+    failureThreshold: 3
+  resources:
+    cpuRequest: "100m"
+    cpuLimit: "500m"
+    memoryRequest: "128Mi"
+    memoryLimit: "512Mi"
+  autoScale:
+    minReplicas: 1
+    maxReplicas: 5
+    targetCPUUtilization: 70
+  env:
+    - name: OPENAI_API_KEY
+      valueFrom:
+        secretKeyRef:
+          name: agent-secrets
+          key: openai-key
