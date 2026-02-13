@@ -16,7 +16,7 @@ type AgentSpec struct {
 	APIKey string `json:"apiKey"`
 
 	// DNSUrl is the Agenium DNS server URL
-	// +kubebuilder:default="http://185.204.169.26:3000"
+	// +kubebuilder:default="https://dns.agenium.net"
 	DNSUrl string `json:"dnsUrl,omitempty"`
 
 	// Endpoint is the agent's HTTP endpoint

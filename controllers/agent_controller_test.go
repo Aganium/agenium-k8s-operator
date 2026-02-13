@@ -68,7 +68,7 @@ func TestBuildEnvVars(t *testing.T) {
 		Spec: agentv1.AgentSpec{
 			Name:   "test",
 			Domain: "test.agenium.net",
-			DNSUrl: "http://185.204.169.26:3000",
+			DNSUrl: "https://dns.agenium.net",
 			Port:   8080,
 			Env: []agentv1.EnvVar{
 				{Name: "CUSTOM_VAR", Value: "custom_value"},

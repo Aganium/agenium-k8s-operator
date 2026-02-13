@@ -10,7 +10,7 @@ serviceAccount:
   name: agenium-operator
 
 agenium:
-  dnsUrl: "http://185.204.169.26:3000"
+  dnsUrl: "http://dns.agenium.net"
 
 resources:
   limits:

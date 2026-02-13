@@ -48,11 +48,13 @@ func (r *AgentReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl
 		return ctrl.Result{}, err
 	}
 
-	// Handle deletion
+	// Handle deletion - note: requires a finalizer to be added for this to work.
+	// Without a finalizer, Kubernetes may delete the resource before this runs.
 	if !agent.DeletionTimestamp.IsZero() {
 		log.Info("Deregistering agent from DNS", "domain", agent.Spec.Domain)
 		if err := r.Registrar.Deregister(agent.Spec.Domain, agent.Spec.APIKey); err != nil {
 			log.Error(err, "Failed to deregister agent")
+			// Don't block deletion on DNS deregistration failure
 		}
 		return ctrl.Result{}, nil
 	}
@@ -136,7 +138,9 @@ func (r *AgentReconciler) reconcileDeployment(ctx context.Context, agent *agentv
 	}
 	if dep.Spec.Replicas == nil || *dep.Spec.Replicas != replicas {
 		dep.Spec.Replicas = &replicas
-		return r.Update(ctx, &dep)
+		if err := r.Update(ctx, &dep); err != nil {
+			return err
+		}
 	}
 
 	agent.Status.ReadyReplicas = dep.Status.ReadyReplicas

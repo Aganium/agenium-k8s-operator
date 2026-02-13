@@ -58,7 +58,7 @@ spec:
                   type: string
                 dnsUrl:
                   type: string
-                  default: "http://185.204.169.26:3000"
+                  default: "http://dns.agenium.net"
                 endpoint:
                   type: string
                 capabilities:

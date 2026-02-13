@@ -23,7 +23,7 @@ spec:
             - --leader-elect
           env:
             - name: AGENIUM_DNS_URL
-              value: "http://185.204.169.26:3000"
+              value: "http://dns.agenium.net"
           ports:
             - containerPort: 8080
               name: health
